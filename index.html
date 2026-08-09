@@ -1,0 +1,241 @@
+# Jjy<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>হ্যাপি জিন্দেগী টাইম মেশিন</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: 'Noto Sans Bengali', system-ui, sans-serif; }
+    .neon-text { text-shadow: 0 0 20px #22d3ee, 0 0 40px #22d3ee; }
+    .chat-bubble { max-width: 80%; padding: 14px 18px; border-radius: 20px; }
+    .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-purple-950 via-black to-cyan-950 min-h-screen text-white overflow-hidden">
+
+  <!-- ================== LOGIN SCREEN ================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center">
+    <div class="text-center glass p-10 rounded-3xl border border-cyan-400 shadow-2xl max-w-md w-full mx-4">
+      <h1 class="text-5xl font-bold neon-text text-cyan-300 mb-2">🌟 হ্যাপি জিন্দেগী</h1>
+      <p class="text-xl text-cyan-200 mb-8">টাইম মেশিন</p>
+      <div class="mb-6">
+        <i class="fas fa-clock text-6xl text-cyan-400 animate-spin-slow"></i>
+      </div>
+      <input type="password" id="passwordInput" 
+             class="w-full px-6 py-4 bg-black/50 border border-cyan-500 rounded-2xl text-center text-2xl focus:outline-none focus:border-cyan-300"
+             placeholder="পাসওয়ার্ড দিন"/>
+      <button onclick="checkPassword()" 
+              class="mt-6 w-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 py-4 rounded-2xl text-xl font-bold transition">
+        প্রবেশ করো
+      </button>
+      <p class="text-xs text-gray-400 mt-6">পাসওয়ার্ড: <span class="text-cyan-300">123</span></p>
+    </div>
+  </div>
+
+  <!-- ================== MAIN MENU ================== -->
+  <div id="mainMenu" class="hidden min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-bold text-center mb-10 neon-text text-cyan-300">কোথায় যেতে চাও?</h1>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Time Travel -->
+        <div onclick="goToTimeTravel()" 
+             class="bg-gradient-to-br from-purple-600 to-cyan-600 rounded-3xl p-8 text-center cursor-pointer hover:scale-105 transition transform">
+          <div class="text-6xl mb-4">🕰️</div>
+          <h2 class="text-3xl font-bold">টাইম ট্রাভেল</h2>
+          <p class="text-cyan-100 mt-2">অতীতে বা ভবিষ্যতে যাও</p>
+        </div>
+
+        <!-- Old -->
+        <div onclick="alert('ওল্ড মেমোরিজ শীঘ্রই আসছে... ❤️')" 
+             class="bg-gradient-to-br from-amber-600 to-orange-600 rounded-3xl p-8 text-center cursor-pointer hover:scale-105 transition transform">
+          <div class="text-6xl mb-4">📜</div>
+          <h2 class="text-3xl font-bold">ওল্ড</h2>
+          <p class="text-amber-100 mt-2">পুরনো স্মৃতি</p>
+        </div>
+
+        <!-- Date -->
+        <div onclick="alert('ডেট এক্সপ্লোরার শীঘ্রই আসছে... 📅')" 
+             class="bg-gradient-to-br from-pink-600 to-rose-600 rounded-3xl p-8 text-center cursor-pointer hover:scale-105 transition transform">
+          <div class="text-6xl mb-4">📅</div>
+          <h2 class="text-3xl font-bold">ডেট</h2>
+          <p class="text-pink-100 mt-2">বিশেষ দিন</p>
+        </div>
+      </div>
+
+      <button onclick="logout()" 
+              class="mt-10 mx-auto block text-gray-400 hover:text-white text-sm flex items-center gap-2">
+        <i class="fas fa-sign-out-alt"></i> লগ আউট
+      </button>
+    </div>
+  </div>
+
+  <!-- ================== TIME TRAVEL SCREEN ================== -->
+  <div id="timeTravelScreen" class="hidden min-h-screen p-6 flex items-center justify-center">
+    <div class="glass rounded-3xl p-10 max-w-lg w-full text-center border border-cyan-400">
+      <h2 class="text-4xl font-bold mb-8 text-cyan-300">🌀 টাইম ট্রাভেল</h2>
+      <p class="text-xl mb-6">কোন তারিখে যেতে চাও?</p>
+      
+      <input type="text" id="travelDate" 
+             class="w-full px-6 py-5 bg-black/70 border-2 border-dashed border-cyan-400 rounded-2xl text-2xl text-center focus:outline-none focus:border-white"
+             placeholder="যেমন: 15/08/2025 বা পুরনো দিন"/>
+      
+      <button onclick="startTimeTravel()" 
+              class="mt-8 w-full bg-gradient-to-r from-cyan-400 to-purple-500 text-black font-bold text-2xl py-5 rounded-2xl hover:scale-105 transition">
+        🕒 ট্রাভেল করো
+      </button>
+      
+      <button onclick="backToMenu()" 
+              class="mt-4 text-gray-400 hover:text-white">← ফিরে যাও</button>
+    </div>
+  </div>
+
+  <!-- ================== CHAT SCREEN ================== -->
+  <div id="chatScreen" class="hidden flex flex-col h-screen">
+    <div class="bg-black/80 border-b border-cyan-500 p-4 flex items-center gap-4">
+      <button onclick="backToTimeTravel()" class="text-2xl">←</button>
+      <div>
+        <h2 class="text-2xl font-bold text-cyan-300">জিন্দেগী</h2>
+        <p class="text-sm text-cyan-200" id="chatDate">15 অগাস্ট 2025</p>
+      </div>
+      <div class="ml-auto text-3xl">🌟</div>
+    </div>
+
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-6 space-y-6 bg-[radial-gradient(#22d3ee10_1px,transparent_1px)] bg-[length:30px_30px]">
+      <!-- Messages added by JS -->
+    </div>
+
+    <div class="p-4 bg-black/80 border-t border-cyan-500">
+      <div class="flex gap-3">
+        <input type="text" id="userMessage" 
+               class="flex-1 bg-zinc-900 border border-cyan-500 rounded-3xl px-6 py-4 focus:outline-none"
+               placeholder="জীবন সম্পর্কে কিছু বলো..." onkeypress="if(event.key==='Enter') sendMessage()"/>
+        <button onclick="sendMessage()" 
+                class="bg-cyan-500 text-black w-14 h-14 rounded-3xl flex items-center justify-center text-2xl hover:bg-cyan-400">
+          ↑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentDate = "";
+
+    function checkPassword() {
+      const pass = document.getElementById("passwordInput").value;
+      if (pass === "123") {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("mainMenu").classList.remove("hidden");
+      } else {
+        alert("ভুল পাসওয়ার্ড! আবার চেষ্টা করো। (হিন্ট: 123)");
+      }
+    }
+
+    function goToTimeTravel() {
+      document.getElementById("mainMenu").classList.add("hidden");
+      document.getElementById("timeTravelScreen").classList.remove("hidden");
+    }
+
+    function backToMenu() {
+      document.getElementById("timeTravelScreen").classList.add("hidden");
+      document.getElementById("mainMenu").classList.remove("hidden");
+    }
+
+    function startTimeTravel() {
+      const dateInput = document.getElementById("travelDate").value.trim();
+      currentDate = dateInput || "১৫ অগাস্ট ২০২৫";
+      
+      document.getElementById("timeTravelScreen").classList.add("hidden");
+      document.getElementById("chatScreen").classList.remove("hidden");
+      document.getElementById("chatDate").textContent = currentDate;
+      
+      initializeChat();
+    }
+
+    function backToTimeTravel() {
+      document.getElementById("chatScreen").classList.add("hidden");
+      document.getElementById("timeTravelScreen").classList.remove("hidden");
+    }
+
+    function initializeChat() {
+      const messages = document.getElementById("chatMessages");
+      messages.innerHTML = `
+        <div class="flex justify-start">
+          <div class="chat-bubble bg-cyan-900/80 text-cyan-100">
+            <strong>জিন্দেগী:</strong> হ্যালো সময় ভ্রমণকারী 👋<br>
+            আমি জিন্দেগী। তুমি <span class="text-yellow-300">${currentDate}</span> এ এসেছ।<br>
+            জীবন সম্পর্কে কী জানতে চাও?
+          </div>
+        </div>
+        <div class="flex justify-start">
+          <div class="chat-bubble bg-cyan-900/80 text-cyan-100">
+            জীবন খুব সুন্দর, কিন্তু সময় খুব দ্রুত চলে যায়।<br>
+            ছোট ছোট মুহূর্তগুলোকে মূল্য দাও। ❤️
+          </div>
+        </div>
+      `;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("userMessage");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const messages = document.getElementById("chatMessages");
+      
+      // User message
+      messages.innerHTML += `
+        <div class="flex justify-end">
+          <div class="chat-bubble bg-purple-600 text-white">${text}</div>
+        </div>
+      `;
+
+      input.value = "";
+
+      // Simulate thinking
+      setTimeout(() => {
+        let reply = "জীবনের সবচেয়ে বড় সত্য হলো — এটা কখনো পারফেক্ট হয় না, কিন্তু সুন্দর হয় যদি তুমি চেষ্টা করো।";
+
+        if (text.includes("সুখ") || text.includes("খুশি")) {
+          reply = "সুখ বাইরে নয়, তোমার ভিতরে। প্রতিদিন ৩টা জিনিসের জন্য কৃতজ্ঞ থাকো।";
+        } else if (text.includes("সময়") || text.includes("টাইম")) {
+          reply = "সময় হলো সবচেয়ে মূল্যবান সম্পদ। যা আজ করতে পারো, তা কালের জন্য ফেলে রেখো না।";
+        } else if (text.includes("ভালোবাসা") || text.includes("ভালোবাসি")) {
+          reply = "ভালোবাসা হলো জীবনের আসল অর্থ। নিজেকে এবং অন্যকে ভালোবাসতে শেখো।";
+        }
+
+        messages.innerHTML += `
+          <div class="flex justify-start">
+            <div class="chat-bubble bg-cyan-900/80 text-cyan-100">
+              <strong>জিন্দেগী:</strong><br>${reply}
+            </div>
+          </div>
+        `;
+        messages.scrollTop = messages.scrollHeight;
+      }, 800);
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function logout() {
+      if (confirm("লগ আউট করবেন?")) {
+        location.reload();
+      }
+    }
+
+    // Tailwind script
+    tailwind.config = {
+      content: [],
+      theme: {
+        extend: {
+          animation: {
+            'spin-slow': 'spin 8s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
